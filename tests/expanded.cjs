@@ -15,8 +15,8 @@ assert.equal(score(bank.questions.slice(0,140),Object.fromEntries(bank.questions
    await page.locator('.journey-toggle').click();await page.locator('[data-action="finish"]').click();await page.waitForSelector('.stats');
  }
  assert.equal(seen.size,980);await page.selectOption('#profile-select','Nata');await page.reload();assert.equal(await page.locator('#profile-select').inputValue(),'Nata');
- await page.goto('http://127.0.0.1:8017/#practicar');assert.ok((await page.locator('main').innerText()).includes('Nata: 980'));
- await page.selectOption('#profile-select','Mao');await page.goto('http://127.0.0.1:8017/#practicar');assert.ok((await page.locator('main').innerText()).includes('Mao: 0'));
+ await page.goto('http://127.0.0.1:8017/#practicar');assert.ok((await page.locator('main').innerText()).includes('Nata · 980 preguntas nuevas'));
+ await page.selectOption('#profile-select','Mao');await page.goto('http://127.0.0.1:8017/#practicar');assert.ok((await page.locator('main').innerText()).includes('Mao · 0 preguntas nuevas'));
  await page.locator('#start-form button').click();await page.waitForSelector('.question-text');assert.equal(await page.locator('.grid-numbers button').count(),20);
  const promise=page.waitForEvent('download');await page.locator('.mobile-settings summary').click();await page.locator('#export').click();const download=await promise;await download.saveAs('/tmp/rectoria-expanded-backup.json');await page.locator('#restore').setInputFiles('/tmp/rectoria-expanded-backup.json');await page.waitForTimeout(150);assert.ok((await page.locator('#toast').innerText()).includes('recuperado'));
  for(const width of [390,1440]){await page.setViewportSize({width,height:900});assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));}

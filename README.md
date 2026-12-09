@@ -1,5 +1,9 @@
 # Rectoría · preparación para el concurso
 
+La preparación sigue un recorrido vertical desde la sesión hasta la meta personal. Las transiciones respetan el ajuste de movimiento reducido del dispositivo.
+
+El selector incluye a **Mao**, **Nata** y **Don Fernando**, cada uno con su propia sesión, historial y ciclo de preguntas. Los respaldos nuevos incluyen los tres perfiles. Al recuperar un respaldo anterior, se conserva el progreso de los perfiles que el archivo no incluye. Si el banco del respaldo es incompatible con el progreso de uno de esos perfiles, la recuperación se cancela.
+
 Banco vigente: **980 preguntas, 295 situaciones y siete simulacros**. Los simulacros 5–7 se incorporaron desde sus ediciones `REVISION`: sus portadas los identifican como borradores sujetos a auditoría de distractores. Esa condición aparece en la retroalimentación y la biblioteca. Se cotejó la letra de cada clave con el texto de la alternativa original; no se han cambiado respuestas ni certificado su vigencia jurídica.
 
 Todas las sesiones seleccionan aleatoriamente del banco completo; los ciclos de Mao y Nata conservan sus preguntas utilizadas anteriores y suman las 420 nuevas como disponibles. Un ciclo completo permite siete pruebas de 140 sin repetir. Refuerzo permite repetir errores para repasarlos. La duración de cada sesión sigue siendo proporcional a cuatro horas para 140 preguntas.
@@ -8,11 +12,11 @@ Tiempo de las sesiones nuevas (todas las modalidades): 20 preguntas, 34 min 17 s
 
 Identidad visual: marca «Progreso ascendente», con tres planos que evocan páginas y una flecha, en morado y grafito. Incluye SVG escalable, favicon e íconos PNG para pantalla de inicio. En iPhone: abre la app en Safari, toca **Compartir → Añadir a pantalla de inicio**. Si ya tenías un acceso anterior, puedes volver a añadirlo para renovar su ícono. La marca también está incorporada dentro del HTML autocontenido.
 
-La nueva interfaz incluye inicio personalizado con acceso directo a 20 preguntas, avance del ciclo, racha y resumen de los últimos siete días. Cambia entre Mao y Nata con **Cambiar perfil**, en la parte superior. Durante una prueba, abre **Ver recorrido y finalizar sesión** para saltar a un ítem o terminar. La biblioteca añade **Sin practicar**; las vistas previas no consumen preguntas del ciclo. Resultados muestra aciertos, errores, pendientes, tiempo y comparación orientativa con el intento anterior. El tiempo incluye pausas desde el inicio de la sesión.
+El inicio incluye acceso directo a 20 preguntas, avance del ciclo y el último resultado. Cambia entre los tres perfiles con **Cambiar perfil**, en la parte superior. Durante una prueba, abre **Ver recorrido y finalizar sesión** para saltar a un ítem o terminar. La biblioteca añade **Sin practicar**; las vistas previas no consumen preguntas del ciclo. Resultados muestra aciertos, errores, pendientes, tiempo y comparación orientativa con el intento anterior. El tiempo incluye pausas desde el inicio de la sesión.
 
 Los logros se calculan a partir de tus sesiones reales; no hay resultados de demostración. Las preguntas, claves y explicaciones originales se conservan. Validación de interfaz: `node tests/experience.cjs` (servidor en 8017).
 
-Actualización: banco de **560 preguntas** de cuatro simulacros originales. Cada perfil (Mao y Nata) tiene un ciclo independiente sin repeticiones en examen y estudio. La pantalla de práctica informa cuántas preguntas nuevas quedan. Al agotar el banco, se solicita confirmación para otro ciclo y se conserva el historial. El refuerzo puede repetir errores. Los primeros 140 identificadores se conservan para mantener compatibles los intentos anteriores.
+Actualización: banco de **560 preguntas** de cuatro simulacros originales. Cada perfil tiene un ciclo independiente sin repeticiones en examen y estudio. La pantalla de práctica informa cuántas preguntas nuevas quedan. Al agotar el banco, se solicita confirmación para otro ciclo y se conserva el historial. El refuerzo puede repetir errores. Los primeros 140 identificadores se conservan para mantener compatibles los intentos anteriores.
 
 La selección aleatoria no separa ni ordena por competencia. Los tres nuevos PDF carecen de clasificación por ítem: en resultados se indica esa ausencia expresamente. Los originales completos se incluyen en `sources`.
 
@@ -46,6 +50,10 @@ python3 -m http.server 8011 --bind 127.0.0.1
 # En otra terminal, con Playwright instalado y Chromium disponible:
 node tests/browser.cjs
 ```
+
+Las suites `tests/experience.cjs`, `tests/expanded.cjs`, `tests/timing.cjs` y `tests/profiles.cjs` usan el puerto 8017. La última comprueba los tres perfiles, los respaldos anteriores y el movimiento reducido en escritorio y en un iPhone 13 emulado. Usa `RECTORIA_WEBKIT=1` cuando el navegador WebKit de Playwright esté disponible.
+
+Para preparar los archivos de distribución, ejecuta `python3 tools/build_single.py` y `python3 tools/package.py`. GitHub Pages publica el sitio mediante el flujo existente al actualizar `main`.
 
 `CHROMIUM_PATH` permite indicar otro ejecutable. Las capturas y el respaldo de prueba se generan en `/tmp/rectoria-checks`. Para reproducir el cotejo del material, con Poppler instalado:
 
