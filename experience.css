@@ -10,7 +10,7 @@
   --night-line: #574467;
   --on-dark: #ddc4ff;
 }
-body[data-profile-theme="nata"], .profile-options [data-person="Nata"] {
+body[data-profile-theme="nata"], [data-palette="nata"], .profile-options [data-person="Nata"] {
   --ink: #3a172a;
   --accent: #98345f;
   --glow: #ed83b2;
@@ -21,7 +21,7 @@ body[data-profile-theme="nata"], .profile-options [data-person="Nata"] {
   --night-line: #634456;
   --on-dark: #ffb8d8;
 }
-body[data-profile-theme="fernando"], .profile-options [data-person="Don Fernando"] {
+body[data-profile-theme="fernando"], [data-palette="fernando"], .profile-options [data-person="Don Fernando"] {
   --ink: #102820;
   --accent: #225e47;
   --glow: #66b790;
@@ -32,7 +32,7 @@ body[data-profile-theme="fernando"], .profile-options [data-person="Don Fernando
   --night-line: #3c594b;
   --on-dark: #a8dfbf;
 }
-.profile-options [data-person="Mao"] { --accent: #6544a2; --glow: #a87ae6 }
+[data-palette="mao"], .profile-options [data-person="Mao"] { --accent: #6544a2; --glow: #a87ae6 }
 body {
   --bg: var(--wash);
   --surface: #fff;
@@ -62,6 +62,7 @@ body[data-profile-theme="mao"] .sidebar {
   --purple: #dfc7ff;
   --lavender: #38264a;
   --line: #45364f;
+  color: var(--text);
   background: var(--surface);
 }
 .sidebar nav { margin-top: 44px }
@@ -86,7 +87,29 @@ h1, .path-stop h2, .result-summary h2 {
 }
 h1 { font-size: clamp(2rem, 4.4vw, 3.5rem); line-height: 1.08; margin: 0 0 16px }
 .heading { display: block; margin-bottom: 36px }
-body:has(.home-layout) main { max-width: 1310px }
+body:has(.home-layout) main { max-width: 1310px; padding-top: clamp(24px, 5vw, 60px) }
+.home-profiles {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px clamp(6px, 1.5vw, 16px);
+  border-bottom: 1px solid var(--line);
+  margin-bottom: clamp(18px, 3vw, 34px);
+}
+.home-profiles button {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 8px clamp(7px, 1vw, 14px);
+  border: 0;
+  border-radius: 8px 8px 0 0;
+  background: transparent;
+  font-weight: 620;
+}
+.home-profiles button:hover, .home-profiles button[aria-pressed="true"] { background: var(--lavender) }
+.home-profiles button[aria-pressed="true"] { box-shadow: inset 0 -3px var(--purple) }
+.home-profiles .profile-swatch { flex-basis: 11px; height: 11px }
+.home-profiles button:focus-visible { outline-offset: -3px }
 .home-layout {
   display: grid;
   grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr);
@@ -147,7 +170,19 @@ button.primary {
 .path-stop:first-child::before { background: var(--purple) }
 .path-stop h2, .result-summary h2 { font-size: clamp(1.55rem, 3vw, 2.25rem) }
 .path-stop p { margin: 8px 0 }
-.path-stop progress { max-width: 36rem; margin-block: 6px }
+.cycle-count { display: flex; align-items: center; gap: 13px; line-height: 1.25 }
+.cycle-count strong {
+  color: var(--purple);
+  font-size: clamp(2.4rem, 4.5vw, 3.5rem);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -.06em;
+}
+.path-stop progress { height: 10px; accent-color: var(--purple); margin-block: 9px }
+.cycle-summary { display: grid; grid-template-columns: 1fr 1fr; margin: 3px 0 0 }
+.cycle-summary div { display: flex; flex-wrap: wrap; align-items: baseline; gap: 5px 12px; padding: 9px 0 }
+.cycle-summary div + div { border-left: 1px solid var(--line); padding-inline-start: 14px }
+.cycle-summary dt { color: var(--muted) }
+.cycle-summary dd { margin: 0; font-weight: 730; order: -1 }
 #goal-form input { width: 5rem }
 .practice-form { max-width: 36rem }
 .practice-field {

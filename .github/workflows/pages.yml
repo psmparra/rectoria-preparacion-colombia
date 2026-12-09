@@ -25,6 +25,8 @@ jobs:
         uses: actions/checkout@v4
       - name: Configurar Pages
         uses: actions/configure-pages@v5
+      - name: Versionar recursos web
+        run: sed -E -i 's/((href|src)="[^"]+\.(css|js|webmanifest))"/\1?v='${GITHUB_SHA}'"/g' index.html
       - name: Preparar sitio
         uses: actions/upload-pages-artifact@v3
         with:
@@ -32,3 +34,25 @@ jobs:
       - name: Publicar
         id: deployment
         uses: actions/deploy-pages@v4
+      - name: Verificar la versión pública
+        env:
+          PAGE_URL: ${{ steps.deployment.outputs.page_url }}
+        run: |
+          set -euo pipefail
+          served=$(mktemp)
+          for file in index.html app.js experience.css; do
+            path=$file
+            if [ "$file" = index.html ]; then path=""; fi
+            for attempt in {1..12}; do
+              if curl -fsSL --max-time 15 "${PAGE_URL%/}/$path?v=$GITHUB_SHA" -o "$served" &&
+                 cmp -s "$file" "$served"; then
+                echo "Verificado en producción: $file"
+                break
+              fi
+              if [ "$attempt" -eq 12 ]; then
+                echo "::error::La versión pública de $file no coincide con $GITHUB_SHA"
+                exit 1
+              fi
+              sleep 5
+            done
+          done

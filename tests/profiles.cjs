@@ -40,7 +40,7 @@ async function check(browserType, launchOptions, device) {
     const choose = async name => {
       await page.locator('.profile-trigger').click();
       assert.deepEqual(await page.locator('.profile-options strong').allTextContents(), ['Mao', 'Nata', profile]);
-      await page.getByRole('button', { name: new RegExp('^' + name) }).click();
+      await page.locator('.profile-options').getByRole('button', { name: new RegExp('^' + name) }).click();
       await page.locator('.opening h1').filter({ hasText: name }).waitFor();
       await checkAppearance(name);
     };
@@ -59,6 +59,15 @@ async function check(browserType, launchOptions, device) {
 
     await page.goto(url);
     await checkAppearance('Mao');
+    const homeProfiles = page.getByRole('group', { name: 'Perfiles de estudio' });
+    assert.deepEqual(await homeProfiles.getByRole('button').allTextContents(),
+      ['Mao', 'Nata', profile]);
+    for (const name of [profile, 'Mao']) {
+      await homeProfiles.getByRole('button', { name, exact: true }).click();
+      await checkAppearance(name);
+      assert.equal(await homeProfiles.getByRole('button', { pressed: true }).innerText(), name);
+      assert.equal(await page.evaluate(() => document.activeElement.textContent.trim()), name);
+    }
     await page.locator('.daily-start').click();
     await page.locator('.question-text').waitFor();
     await page.locator('[data-answer="0"]').click();

@@ -38,7 +38,7 @@
   const get = id => questions().find(q => q.id === id);
   function toast(message) { const t = document.getElementById('toast'); t.textContent = message; t.style.display = 'block'; clearTimeout(toast.timeout); toast.timeout = setTimeout(() => t.style.display = 'none', 5000); }
   function persist() { profiles[activeProfile]=state; try { localStorage.setItem(KEY, JSON.stringify({version:2,activeProfile,profiles})); storageOK = true; } catch { storageOK = false; toast('No se pudo guardar: almacenamiento lleno o bloqueado. Exporta tus datos antes de cerrar.'); } window.RECTORIA_ACTIVE_STATE=state; const badge=document.querySelector('.local-badge');if(badge)badge.textContent = storageOK ? '● Guardado en este dispositivo' : '⚠ Guardado no disponible'; }
-  function switchProfile(name) { if (!profileNames.includes(name) || name === activeProfile) return; persist(); activeProfile=name; state=profiles[name]; persist(); location.hash='inicio'; render(); toast(`Perfil cambiado a ${name}.`); }
+  function switchProfile(name) { if (!profileNames.includes(name) || name === activeProfile) return; persist(); activeProfile=name; state=profiles[name]; persist(); if (location.hash && location.hash !== '#inicio') location.hash='inicio'; render(); toast(`Perfil cambiado a ${name}.`); }
   function heading(title, description) {
     return `<header class="heading"><h1>${title}</h1><p>${description}</p></header>`;
   }
@@ -52,9 +52,13 @@
     const used = cycleUsed().size;
     const practiced = new Set(state.attempts.flatMap(a => a.ids)).size;
     const last = state.attempts.at(-1);
-    app.innerHTML = `<div class="home-layout"><header class="opening">
+    app.innerHTML = `<div class="home-profiles" role="group" aria-label="Perfiles de estudio">
+      ${profileNames.map(name => `<button type="button" data-home-profile="${name}" data-palette="${profilePalettes[name]}"
+        aria-pressed="${name === activeProfile}"><span class="profile-swatch" aria-hidden="true"></span>${name}</button>`).join('')}
+    </div>
+    <div class="home-layout"><header class="opening">
       <h1>${activeProfile}, tu preparación.</h1>
-      <p>${session ? `Tu sesión está guardada en la pregunta ${session.cursor + 1} de ${session.ids.length}.` : 'Practica con una selección aleatoria de preguntas del banco.'}</p>
+      <p>${session ? `Tu sesión está guardada en la pregunta ${session.cursor + 1} de ${session.ids.length}.` : 'Simulacros para el concurso de rectores. Practica con preguntas del banco, en orden aleatorio.'}</p>
       <div class="row opening-actions">
         <button class="primary daily-start" ${ready() ? '' : 'disabled'}>${session ? 'Continuar mi sesión' : 'Comenzar 20 preguntas'} <span aria-hidden="true">→</span></button>
         <a href="#practicar">Configurar una sesión</a>
@@ -63,9 +67,12 @@
     <div class="preparation-path">
       <section class="path-stop">
         <h2>Tu ciclo de preguntas</h2>
-        <p><strong>${total - used} preguntas nuevas</strong> de ${total} en el banco</p>
+        <div class="cycle-count"><strong>${total - used}</strong><span>preguntas nuevas<br>de ${total} en el banco</span></div>
         <progress value="${used}" max="${total}" aria-label="Preguntas utilizadas en el ciclo"></progress>
-        <p class="muted">${practiced} preguntas practicadas en sesiones completadas · ${errors().length} por reforzar</p>
+        <dl class="cycle-summary">
+          <div><dt>Practicadas</dt><dd>${practiced}</dd></div>
+          <div><dt>Por reforzar</dt><dd>${errors().length}</dd></div>
+        </dl>
       </section>
       <section class="path-stop">
         <h2>Tu evolución</h2>
@@ -193,6 +200,12 @@
   document.addEventListener('click',e=>{ const b=e.target.closest('button'); if(!b)return;
     if(b.id==='theme'){state.theme=state.theme==='dark'?'light':'dark';persist();render();}
     else if(b.id==='export')download('rectoria-respaldo.json',{version:2,activeProfile,profiles,bank});
+    else if (b.dataset.homeProfile) {
+      const name = b.dataset.homeProfile;
+      switchProfile(name);
+      // La vista se vuelve a crear al cambiar de perfil.
+      app.querySelector('[data-home-profile][aria-pressed="true"]')?.focus({ preventScroll: true });
+    }
     else if(b.dataset.go){location.hash=b.dataset.go;}
     else if(b.dataset.mode){chosenMode=b.dataset.mode;location.hash='practicar';practice(chosenMode);}
     else if(b.dataset.mark){const id=Number(b.dataset.mark);state.marks=state.marks.includes(id)?state.marks.filter(x=>x!==id):[...state.marks,id];persist();render();}
