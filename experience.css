@@ -136,6 +136,7 @@ body:has(.home-layout) main { max-width: 1310px; padding-top: clamp(24px, 5vw, 6
     radial-gradient(ellipse at 24% 110%, var(--ink), transparent 60%);
 }
 .opening p { color: #f2ecf6; font-size: 16px; max-width: 40ch }
+.opening .session-duration { margin: 10px 0 0; font-size: .875rem }
 .opening-actions { margin-top: 24px; gap: 14px 22px }
 .opening a { color: #fff; min-height: 44px; display: inline-flex; align-items: center }
 .opening button.primary {

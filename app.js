@@ -52,6 +52,8 @@
     const used = cycleUsed().size;
     const practiced = new Set(state.attempts.flatMap(a => a.ids)).size;
     const last = state.attempts.at(-1);
+    const quickCount = 20;
+    const quickMinutes = Math.round(RectoriaCore.timeLimitMs(quickCount) / 60000);
     app.innerHTML = `<div class="home-profiles" role="group" aria-label="Perfiles de estudio">
       ${profileNames.map(name => `<button type="button" data-home-profile="${name}" data-palette="${profilePalettes[name]}"
         aria-pressed="${name === activeProfile}"><span class="profile-swatch" aria-hidden="true"></span>${name}</button>`).join('')}
@@ -60,9 +62,10 @@
       <h1>${activeProfile}, tu preparación.</h1>
       <p>${session ? `Tu sesión está guardada en la pregunta ${session.cursor + 1} de ${session.ids.length}.` : 'Simulacros para el concurso de rectores. Practica con preguntas del banco, en orden aleatorio.'}</p>
       <div class="row opening-actions">
-        <button class="primary daily-start" ${ready() ? '' : 'disabled'}>${session ? 'Continuar mi sesión' : 'Comenzar 20 preguntas'} <span aria-hidden="true">→</span></button>
+        <button class="primary daily-start" ${ready() ? '' : 'disabled'}>${session ? 'Continuar mi sesión' : `Comenzar ${quickCount} preguntas`} <span aria-hidden="true">→</span></button>
         <a href="#practicar">Configurar una sesión</a>
       </div>
+      ${session ? '' : `<p class="session-duration">Duración de la sesión rápida: ${quickMinutes} min aprox.</p>`}
     </header>
     <div class="preparation-path">
       <section class="path-stop">
@@ -84,7 +87,7 @@
         <form id="goal-form" class="row"><label for="goal">Aciertos (%)</label><input id="goal" type="number" min="1" max="100" value="${state.goal}" required><button>Guardar meta</button></form>
       </section>
     </div></div>${notice()}`;
-    app.querySelector('.daily-start').onclick = () => session ? location.hash = 'examen' : start('exam', 20);
+    app.querySelector('.daily-start').onclick = () => session ? location.hash = 'examen' : start('exam', quickCount);
   }
   function evolution() { if (!state.attempts.length) return '<div class="chart-empty">Tu primera sesión será el inicio de esta historia.</div>'; return `<div class="row" style="align-items:flex-end;min-height:120px">${state.attempts.slice(-10).map((a,i)=>`<button data-result="${a.id}" title="${Math.round(a.result.percent)} % · ${esc(new Date(a.finished).toLocaleDateString('es-CO'))}" style="flex:1;min-width:20px;padding:4px;background:var(--lavender);height:${40+a.result.percent}px">${Math.round(a.result.percent)}<small>%</small></button>`).join('')}</div><p class="muted">Últimos ${Math.min(state.attempts.length,10)} intentos · toca una barra para revisarlo.</p>`; }
   function practice(mode = chosenMode) {
