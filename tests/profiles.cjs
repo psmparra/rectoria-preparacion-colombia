@@ -5,6 +5,12 @@ const bank = require('../bank.json');
 const url = 'http://127.0.0.1:8017/';
 const profile = 'Don Fernando';
 
+const palettes = {
+  Mao: ['mao', '#6544a2'],
+  Nata: ['nata', '#98345f'],
+  [profile]: ['fernando', '#225e47'],
+};
+
 async function check(browserType, launchOptions, device) {
   const browser = await browserType.launch(launchOptions);
   try {
@@ -13,11 +19,30 @@ async function check(browserType, launchOptions, device) {
     page.on('pageerror', error => errors.push(error.message));
     page.on('dialog', dialog => dialog.accept());
     const state = () => page.evaluate(() => JSON.parse(localStorage.getItem('rectoria.v1')));
+    const checkAppearance = async name => {
+      const observed = await page.evaluate(() => {
+        const home = document.querySelector('.home-layout');
+        return {
+          profile: document.body.dataset.profileTheme,
+          accent: getComputedStyle(document.body).getPropertyValue('--accent').trim(),
+          primary: getComputedStyle(document.body).getPropertyValue('--purple').trim(),
+          columns: getComputedStyle(home).gridTemplateColumns.split(' ').length,
+          font: getComputedStyle(home).fontFamily,
+          background: getComputedStyle(home.querySelector('.opening')).backgroundImage,
+        };
+      });
+      assert.deepEqual([observed.profile, observed.accent], palettes[name]);
+      assert.equal(observed.primary, observed.accent);
+      assert.equal(observed.columns, device.isMobile ? 1 : 2);
+      assert.match(observed.font, /Century Gothic/);
+      assert.match(observed.background, /linear-gradient/);
+    };
     const choose = async name => {
       await page.locator('.profile-trigger').click();
       assert.deepEqual(await page.locator('.profile-options strong').allTextContents(), ['Mao', 'Nata', profile]);
       await page.getByRole('button', { name: new RegExp('^' + name) }).click();
       await page.locator('.opening h1').filter({ hasText: name }).waitFor();
+      await checkAppearance(name);
     };
     const fit = async () => {
       assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
@@ -33,6 +58,7 @@ async function check(browserType, launchOptions, device) {
     };
 
     await page.goto(url);
+    await checkAppearance('Mao');
     await page.locator('.daily-start').click();
     await page.locator('.question-text').waitFor();
     await page.locator('[data-answer="0"]').click();

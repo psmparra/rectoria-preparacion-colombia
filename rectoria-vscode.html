@@ -14,25 +14,71 @@ html{overflow-x:hidden;-webkit-text-size-adjust:100%}body{min-width:280px}button
 @media(max-width:720px){.topbar-right{gap:7px}.profile-picker{font-size:10px}.profile-picker select{padding:6px 20px 6px 6px;max-width:82px}.topbar{padding-left:12px;padding-right:12px}.topbar>span:first-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}}
 @media(max-width:380px){main{padding-left:12px;padding-right:12px}.topbar{padding-left:12px;padding-right:12px}.hero{padding-left:16px;padding-right:16px}.hero h2{font-size:20px}.ring{width:76px;height:76px;min-width:76px}.ring strong{font-size:20px}.grid-numbers{grid-template-columns:repeat(6,1fr)}nav a span{font-size:8px}.stat{padding:14px 12px}}
 :root {
-  --bg: #f6f5ef;
-  --surface: #fffef9;
-  --text: #242b25;
-  --muted: #535e54;
-  --line: #d7d9ce;
-  --purple: #426451;
-  --lavender: #e7ece1;
-  --green: #366448;
+  font-family: "Century Gothic", "Avenir Next", Inter, system-ui, sans-serif;
+  --ink: #221631;
+  --accent: #6544a2;
+  --glow: #a87ae6;
+  --pale: #eee5f8;
+  --wash: #f8f4fc;
+  --night: #17111f;
+  --night-surface: #21172e;
+  --night-line: #574467;
+  --on-dark: #ddc4ff;
+}
+body[data-profile-theme="nata"], .profile-options [data-person="Nata"] {
+  --ink: #3a172a;
+  --accent: #98345f;
+  --glow: #ed83b2;
+  --pale: #fae2ed;
+  --wash: #fff6fa;
+  --night: #20151b;
+  --night-surface: #301d28;
+  --night-line: #634456;
+  --on-dark: #ffb8d8;
+}
+body[data-profile-theme="fernando"], .profile-options [data-person="Don Fernando"] {
+  --ink: #102820;
+  --accent: #225e47;
+  --glow: #66b790;
+  --pale: #e0efe7;
+  --wash: #f4faf6;
+  --night: #111c17;
+  --night-surface: #192a22;
+  --night-line: #3c594b;
+  --on-dark: #a8dfbf;
+}
+.profile-options [data-person="Mao"] { --accent: #6544a2; --glow: #a87ae6 }
+body {
+  --bg: var(--wash);
+  --surface: #fff;
+  --text: #211d25;
+  --muted: #53505b;
+  --line: color-mix(in srgb, var(--accent) 24%, var(--surface));
+  --purple: var(--accent);
+  --lavender: var(--pale);
+  --green: #176949;
+  background: radial-gradient(ellipse at 86% 0%, var(--lavender), transparent 55rem), var(--bg);
 }
 body.dark {
-  --bg: #1a211d;
-  --surface: #232c26;
-  --text: #eef0e7;
-  --muted: #bcc8bb;
-  --line: #465248;
-  --purple: #a5c9ad;
-  --lavender: #2e3c33;
+  --bg: var(--night);
+  --surface: var(--night-surface);
+  --text: #f8f5fb;
+  --muted: #c9c5cd;
+  --line: var(--night-line);
+  --purple: var(--on-dark);
+  --lavender: color-mix(in srgb, var(--accent) 28%, var(--surface));
 }
+body.dark .positive { color: #99e4b8 }
 .sidebar .eyebrow, .goal-small { display: none }
+body[data-profile-theme="mao"] .sidebar {
+  --surface: #18111f;
+  --text: #f6edff;
+  --muted: #cfc1dd;
+  --purple: #dfc7ff;
+  --lavender: #38264a;
+  --line: #45364f;
+  background: var(--surface);
+}
 .sidebar nav { margin-top: 44px }
 .brand-icon {
   width: 40px;
@@ -50,17 +96,56 @@ nav a.active { box-shadow: inset 2px 0 var(--purple) }
 main { max-width: 870px; padding-top: clamp(32px, 7vw, 82px) }
 main a { text-decoration: underline; text-underline-offset: 4px; color: var(--purple) }
 h1, .path-stop h2, .result-summary h2 {
-  font-family: Georgia, serif;
-  font-weight: 400;
-  letter-spacing: -.035em;
+  font-weight: 730;
+  letter-spacing: -.04em;
 }
-h1 { font-size: clamp(2.4rem, 5vw, 4.1rem); line-height: 1.04; margin: 0 0 16px }
+h1 { font-size: clamp(2rem, 4.4vw, 3.5rem); line-height: 1.08; margin: 0 0 16px }
 .heading { display: block; margin-bottom: 36px }
-.opening { padding-bottom: clamp(38px, 6vw, 64px) }
-.opening p { color: var(--muted); font-size: 16px; max-width: 49ch }
+body:has(.home-layout) main { max-width: 1310px }
+.home-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr);
+  align-items: start;
+  gap: clamp(26px, 5vw, 74px);
+}
+.opening {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  padding: clamp(24px, 3.6vw, 56px);
+  border-radius: 26px;
+  background: linear-gradient(144deg, var(--ink), #111015 87%);
+  color: #fff;
+  box-shadow: 0 24px 48px -28px color-mix(in srgb, var(--accent) 78%, #07060b);
+}
+.opening::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: radial-gradient(ellipse at 95% 4%, var(--accent), transparent 65%),
+    radial-gradient(ellipse at 24% 110%, var(--ink), transparent 60%);
+}
+.opening p { color: #f2ecf6; font-size: 16px; max-width: 40ch }
 .opening-actions { margin-top: 24px; gap: 14px 22px }
-button.primary { min-height: 44px; padding-inline: 20px }
-.preparation-path { border-left: 1px solid var(--line); margin-left: 6px }
+.opening a { color: #fff; min-height: 44px; display: inline-flex; align-items: center }
+.opening button.primary {
+  color: #171319;
+  border-color: transparent;
+  background: linear-gradient(130deg, #fff, var(--pale));
+  font-weight: 700;
+  box-shadow: 0 7px 24px #09080f55;
+}
+button.primary {
+  min-height: 44px;
+  padding-inline: 20px;
+  transition: background-color .2s ease, transform .2s ease, box-shadow .2s ease;
+}
+@media (hover: hover) {
+  button.primary:hover { transform: translateY(-2px) }
+}
+.preparation-path { border-left: 1px solid var(--line); margin: 8px 0 0 6px }
 .path-stop { padding: 0 0 34px clamp(20px, 4vw, 42px); position: relative }
 .path-stop:last-child { padding-bottom: 0 }
 .path-stop::before {
@@ -169,8 +254,31 @@ button.primary { min-height: 44px; padding-inline: 20px }
   padding: 14px 10px;
 }
 .profile-options [aria-pressed=true] { background: var(--lavender) }
+.profile-options button { justify-content: flex-start; gap: 12px }
+.profile-options button > span:last-child { margin-left: auto }
+.profile-swatch {
+  flex: 0 0 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: linear-gradient(140deg, var(--glow), var(--accent));
+}
+.profile-trigger {
+  box-shadow: 0 6px 18px -12px var(--accent);
+  border-color: var(--line);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .profile-dialog[open] { animation: profile-enter .22s ease-out }
+  @keyframes profile-enter {
+    from { opacity: .65; transform: translateY(7px) scale(.985) }
+    to { opacity: 1; transform: none }
+  }
+}
 .profile-options small { display: block; margin-top: 5px; color: var(--muted) }
 :focus-visible { outline: 2px solid var(--purple); outline-offset: 4px }
+@media (max-width: 900px) {
+  .home-layout { grid-template-columns: minmax(0, 1fr) }
+  .opening { max-width: 42rem }
+}
 @media (max-width: 720px) {
   .sidebar nav { margin: 0 }
   nav a.active { box-shadow: inset 0 2px var(--purple) }
@@ -187,6 +295,7 @@ button.primary { min-height: 44px; padding-inline: 20px }
   .mobile-settings-content { top: 58px }
   main { padding-inline: 19px }
   .heading { margin-bottom: 24px }
+  .opening { border-radius: 19px }
   .question-text { font-size: 17px; line-height: 1.55 }
   .focus-study .premise { padding: 14px; font-size: 14px }
   .option { padding: 12px; font-size: 15px }
@@ -18893,7 +19002,8 @@ button.primary { min-height: 44px; padding-inline: 20px }
   const { validateBank, score, shuffle } = RectoriaCore;
   const KEY = 'rectoria.v1', BANK_KEY = 'rectoria.bank.v1';
   const fresh = () => ({ goal: 91, marks: [], attempts: [], session: null, theme: 'light' });
-  const profileNames = ['Mao', 'Nata', 'Don Fernando'];
+  const profilePalettes = { Mao: 'mao', Nata: 'nata', 'Don Fernando': 'fernando' };
+  const profileNames = Object.keys(profilePalettes);
   const withProfiles = saved => Object.fromEntries(
     profileNames.map(name => [name, { ...fresh(), ...saved?.[name] }])
   );
@@ -18940,7 +19050,7 @@ button.primary { min-height: 44px; padding-inline: 20px }
     const used = cycleUsed().size;
     const practiced = new Set(state.attempts.flatMap(a => a.ids)).size;
     const last = state.attempts.at(-1);
-    app.innerHTML = `<header class="opening">
+    app.innerHTML = `<div class="home-layout"><header class="opening">
       <h1>${activeProfile}, tu preparación.</h1>
       <p>${session ? `Tu sesión está guardada en la pregunta ${session.cursor + 1} de ${session.ids.length}.` : 'Practica con una selección aleatoria de preguntas del banco.'}</p>
       <div class="row opening-actions">
@@ -18964,7 +19074,7 @@ button.primary { min-height: 44px; padding-inline: 20px }
         <h2>Tu meta personal</h2>
         <form id="goal-form" class="row"><label for="goal">Aciertos (%)</label><input id="goal" type="number" min="1" max="100" value="${state.goal}" required><button>Guardar meta</button></form>
       </section>
-    </div>${notice()}`;
+    </div></div>${notice()}`;
     app.querySelector('.daily-start').onclick = () => session ? location.hash = 'examen' : start('exam', 20);
   }
   function evolution() { if (!state.attempts.length) return '<div class="chart-empty">Tu primera sesión será el inicio de esta historia.</div>'; return `<div class="row" style="align-items:flex-end;min-height:120px">${state.attempts.slice(-10).map((a,i)=>`<button data-result="${a.id}" title="${Math.round(a.result.percent)} % · ${esc(new Date(a.finished).toLocaleDateString('es-CO'))}" style="flex:1;min-width:20px;padding:4px;background:var(--lavender);height:${40+a.result.percent}px">${Math.round(a.result.percent)}<small>%</small></button>`).join('')}</div><p class="muted">Últimos ${Math.min(state.attempts.length,10)} intentos · toca una barra para revisarlo.</p>`; }
@@ -19034,6 +19144,7 @@ button.primary { min-height: 44px; padding-inline: 20px }
   function render() {
     window.RECTORIA_ACTIVE_STATE = state;
     clearInterval(timer);
+    document.body.dataset.profileTheme = profilePalettes[activeProfile];
     document.body.classList.toggle('dark', state.theme === 'dark');
     const top = document.querySelector('.topbar');
     const picker = document.getElementById('profile-select');
@@ -19227,7 +19338,7 @@ button.primary { min-height: 44px; padding-inline: 20px }
      </form><div class="profile-options">${Array.from(picker.options, ({value: name}) => {
        const person = saved[name] || (active() === name ? state() : { attempts: [] });
        const selected = name === active();
-       return `<button data-person="${name}" aria-pressed="${selected}">
+       return `<button data-person="${name}" aria-pressed="${selected}"><span class="profile-swatch" aria-hidden="true"></span>
          <span><strong>${name}</strong><small>${person.attempts.length} sesiones completadas</small></span>
          <span aria-hidden="true">${selected ? '✓' : '→'}</span></button>`;
      }).join('')}</div>`;

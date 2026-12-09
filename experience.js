@@ -14,7 +14,7 @@
      </form><div class="profile-options">${Array.from(picker.options, ({value: name}) => {
        const person = saved[name] || (active() === name ? state() : { attempts: [] });
        const selected = name === active();
-       return `<button data-person="${name}" aria-pressed="${selected}">
+       return `<button data-person="${name}" aria-pressed="${selected}"><span class="profile-swatch" aria-hidden="true"></span>
          <span><strong>${name}</strong><small>${person.attempts.length} sesiones completadas</small></span>
          <span aria-hidden="true">${selected ? '✓' : '→'}</span></button>`;
      }).join('')}</div>`;

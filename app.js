@@ -4,7 +4,8 @@
   const { validateBank, score, shuffle } = RectoriaCore;
   const KEY = 'rectoria.v1', BANK_KEY = 'rectoria.bank.v1';
   const fresh = () => ({ goal: 91, marks: [], attempts: [], session: null, theme: 'light' });
-  const profileNames = ['Mao', 'Nata', 'Don Fernando'];
+  const profilePalettes = { Mao: 'mao', Nata: 'nata', 'Don Fernando': 'fernando' };
+  const profileNames = Object.keys(profilePalettes);
   const withProfiles = saved => Object.fromEntries(
     profileNames.map(name => [name, { ...fresh(), ...saved?.[name] }])
   );
@@ -51,7 +52,7 @@
     const used = cycleUsed().size;
     const practiced = new Set(state.attempts.flatMap(a => a.ids)).size;
     const last = state.attempts.at(-1);
-    app.innerHTML = `<header class="opening">
+    app.innerHTML = `<div class="home-layout"><header class="opening">
       <h1>${activeProfile}, tu preparación.</h1>
       <p>${session ? `Tu sesión está guardada en la pregunta ${session.cursor + 1} de ${session.ids.length}.` : 'Practica con una selección aleatoria de preguntas del banco.'}</p>
       <div class="row opening-actions">
@@ -75,7 +76,7 @@
         <h2>Tu meta personal</h2>
         <form id="goal-form" class="row"><label for="goal">Aciertos (%)</label><input id="goal" type="number" min="1" max="100" value="${state.goal}" required><button>Guardar meta</button></form>
       </section>
-    </div>${notice()}`;
+    </div></div>${notice()}`;
     app.querySelector('.daily-start').onclick = () => session ? location.hash = 'examen' : start('exam', 20);
   }
   function evolution() { if (!state.attempts.length) return '<div class="chart-empty">Tu primera sesión será el inicio de esta historia.</div>'; return `<div class="row" style="align-items:flex-end;min-height:120px">${state.attempts.slice(-10).map((a,i)=>`<button data-result="${a.id}" title="${Math.round(a.result.percent)} % · ${esc(new Date(a.finished).toLocaleDateString('es-CO'))}" style="flex:1;min-width:20px;padding:4px;background:var(--lavender);height:${40+a.result.percent}px">${Math.round(a.result.percent)}<small>%</small></button>`).join('')}</div><p class="muted">Últimos ${Math.min(state.attempts.length,10)} intentos · toca una barra para revisarlo.</p>`; }
@@ -145,6 +146,7 @@
   function render() {
     window.RECTORIA_ACTIVE_STATE = state;
     clearInterval(timer);
+    document.body.dataset.profileTheme = profilePalettes[activeProfile];
     document.body.classList.toggle('dark', state.theme === 'dark');
     const top = document.querySelector('.topbar');
     const picker = document.getElementById('profile-select');
