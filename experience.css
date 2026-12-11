@@ -324,3 +324,6 @@ button.primary {
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important }
 }
+
+.normative-practice { margin-top: 32px; max-width: 36rem }
+.normative-practice p { max-width: 58ch }

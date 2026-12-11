@@ -40,7 +40,7 @@ jobs:
         run: |
           set -euo pipefail
           served=$(mktemp)
-          for file in index.html app.js experience.css; do
+          for file in index.html app.js experience.css bank.js; do
             path=$file
             if [ "$file" = index.html ]; then path=""; fi
             for attempt in {1..12}; do

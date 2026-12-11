@@ -32,7 +32,7 @@ const bank=require('../bank.json');
  await page.setViewportSize({width:390,height:844});
  for(const route of ['inicio','practicar','examen','biblioteca','resultados','historial']){await page.goto(`http://127.0.0.1:8011/#${route}`);await snap('mobile-'+route);}
  await page.evaluate(()=>{const s=JSON.parse(localStorage.getItem('rectoria.v1'));s.profiles.Mao.theme='light';localStorage.setItem('rectoria.v1',JSON.stringify(s));});await page.reload();await snap('mobile-light');
- const downloadPromise=page.waitForEvent('download');await page.setViewportSize({width:1440,height:1000});await page.locator('#export').click();const dl=await downloadPromise;await dl.saveAs(`${folder}/backup.json`);const backup=JSON.parse(fs.readFileSync(`${folder}/backup.json`));assert.equal(backup.bank.questions.length,980);
+ const downloadPromise=page.waitForEvent('download');await page.setViewportSize({width:1440,height:1000});await page.locator('#export').click();const dl=await downloadPromise;await dl.saveAs(`${folder}/backup.json`);const backup=JSON.parse(fs.readFileSync(`${folder}/backup.json`));assert.equal(backup.bank.questions.length,bank.questions.length);
  await page.locator('#restore').setInputFiles(`${folder}/backup.json`);await page.waitForTimeout(100);assert.ok((await page.locator('#toast').textContent()).includes('recuperado'));
  // Carga el HTML distribuido y bloquea todas las peticiones posteriores.
  const offline=await browser.newContext();const direct=await offline.newPage();

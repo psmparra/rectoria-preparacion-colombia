@@ -1,8 +1,8 @@
 {
-  "version": 3,
-  "source": "Simulacros 1–7 · cuadernillos y solucionarios originales; 5–7 en revisión",
+  "version": 4,
+  "source": "Simulacros 1–7 · cuadernillos y solucionarios originales; 5–7 en revisión. Simulacro 8 · normativa educativa colombiana.",
   "verified": true,
-  "verification": "980 ítems cotejados con los solucionarios. Ediciones 5–7 en borrador; sin certificación de vigencia normativa.",
+  "verification": "980 ítems cotejados con los solucionarios originales y 41 ítems de elaboración propia con referencias normativas. Ediciones 5–7 en borrador; sin certificación de vigencia normativa.",
   "sources": [
     {
       "name": "Simulacro_Rector_2026_140_Preguntas.pdf",
@@ -18633,6 +18633,662 @@
       "legalBasis": "Principios de imparcialidad, integridad documental y debido proceso",
       "incident": "El documento original se declara borrador sujeto a auditoría; revisión de distractores pendiente. Clave conservada según el solucionario.",
       "sourceStatus": "draft"
+    },
+    {
+      "id": 981,
+      "originalId": 1,
+      "sourceExam": 8,
+      "competency": "Fundamentos del sistema educativo",
+      "text": "Una sede rural propone admitir solo a estudiantes que puedan pagar el transporte. ¿Qué debe orientar la decisión rectoral?",
+      "options": [
+        "Aplicar la condición a todos por igual y evaluar excepciones al cerrar la matrícula.",
+        "Ofrecer cupo únicamente a quienes ya tienen transporte y derivar a los demás.",
+        "Revisar la barrera y coordinar alternativas para proteger el acceso en condiciones de igualdad."
+      ],
+      "correct": 2,
+      "explanation": "La igualdad exige considerar barreras reales. Los derechos de la niñez prevalecen y orientan la respuesta institucional.",
+      "legalBasis": "Constitución Política (1991), arts. 13 y 44.",
+      "sourceStatus": "authored"
+    },
+    {
+      "id": 982,
+      "originalId": 2,
+      "sourceExam": 8,
+      "competency": "Fundamentos del sistema educativo",
+      "text": "Se ajusta el PEI y la rectoría debate cómo conciliar el derecho a la educación con la participación escolar. ¿Qué procede?",
+      "options": [
+        "Someter el PEI solo a votación de las familias y excluir al personal docente.",
+        "Aprobar el proyecto desde rectoría y comunicarlo al cierre del año.",
+        "Construir el ajuste con participación de la comunidad y preservar la función social de la educación."
+      ],
+      "correct": 2,
+      "explanation": "La educación es un derecho y un servicio público con función social. La comunidad educativa participa en la dirección de los establecimientos.",
+      "legalBasis": "Constitución Política (1991), arts. 67 y 68; Ley 115 de 1994.",
+      "sourceStatus": "authored"
+    },
+    {
+      "id": 983,
+      "originalId": 3,
+      "sourceExam": 8,
+      "competency": "Fundamentos del sistema educativo",
+      "text": "Se anuncia una vacante definitiva de carrera. ¿Qué criterio rige la provisión definitiva en el sistema especial docente?",
+      "options": [
+        "La preferencia de las familias de la sede.",
+        "La experiencia interna valorada exclusivamente por el consejo directivo.",
+        "El mérito acreditado dentro del concurso y la aplicación de sus reglas por las autoridades competentes."
+      ],
+      "correct": 2,
+      "explanation": "El mérito rige el ingreso a carrera. El concurso y su regulación sectorial determinan las etapas y la utilización de sus resultados.",
+      "legalBasis": "Constitución Política (1991), art. 125; Decreto 915 de 2016; Decreto 1075 de 2015.",
+      "sourceStatus": "authored"
+    },
+    {
+      "id": 984,
+      "originalId": 4,
+      "sourceExam": 8,
+      "competency": "Fundamentos del sistema educativo",
+      "text": "Una sede requiere cargos adicionales y recursos para prestación del servicio. ¿Cuál es el primer curso institucional pertinente?",
+      "options": [
+        "Sustentar la necesidad y tramitarla ante la entidad territorial competente dentro de la distribución legal de responsabilidades.",
+        "Proveer los cargos docentes con cargo al Fondo de Servicios Educativos.",
+        "Pedir al consejo académico que redistribuya la planta entre municipios."
+      ],
+      "correct": 0,
+      "explanation": "La Nación, las entidades territoriales y las instituciones tienen competencias distintas. La rectoría reporta necesidades sin asumir facultades de planta o financiación que corresponden a otra autoridad.",
+      "legalBasis": "Ley 715 de 2001; Decreto 1075 de 2015.",
+      "sourceStatus": "authored"
+    },
+    {
+      "id": 985,
+      "originalId": 5,
+      "sourceExam": 8,
+      "competency": "Carrera docente y ejercicio profesional",
+      "text": "Dos docentes tienen trayectorias y actos de vinculación distintos. ¿Cómo se determina su régimen de carrera?",
+      "options": [
+        "Por la antigüedad en la sede actual.",
+        "Por la vinculación y las reglas de aplicación y transición de cada estatuto.",
+        "Por el grado más alto de formación al momento de la consulta."
+      ],
+      "correct": 1,
+      "explanation": "El estatuto aplicable depende de las condiciones jurídicas de la vinculación. El 2277 no se aplica automáticamente a nuevos ingresos.",
+      "legalBasis": "Decreto Ley 2277 de 1979; Decreto Ley 1278 de 2002.",
+      "sourceStatus": "authored"
+    },
+    {
+      "id": 986,
+      "originalId": 6,
+      "sourceExam": 8,
+      "competency": "Carrera docente y ejercicio profesional",
+      "text": "El equipo prepara la convocatoria interna de orientación a aspirantes a rectoría. ¿Qué fuente permite identificar funciones, competencias y requisitos del cargo?",
+      "options": [
+        "El manual de convivencia, por ser el instrumento institucional más amplio.",
+        "El Manual de Funciones, Requisitos y Competencias adoptado por el Ministerio y las reglas de la convocatoria.",
+        "La asignación académica del último titular, como referencia principal del cargo."
+      ],
+      "correct": 1,
+      "explanation": "El manual sectorial identifica los perfiles. La convocatoria concreta las condiciones aplicables al concurso.",
+      "legalBasis": "Resolución MEN 003842 de 2022.",
+      "sourceStatus": "authored"
+    },
+    {
+      "id": 987,
+      "originalId": 7,
+      "sourceExam": 8,
+      "competency": "Carrera docente y ejercicio profesional",
+      "text": "Una docente ingresó por concurso y se encuentra en período de prueba. ¿Qué actuación corresponde para determinar su superación?",
+      "options": [
+        "Evaluar el desempeño y las competencias del período con el procedimiento aplicable a esa etapa.",
+        "Usar la calificación anual anterior en otra institución como resultado definitivo.",
+        "Dar por superado el período cuando termina el nombramiento provisional de otro docente."
+      ],
+      "correct": 0,
+      "explanation": "La evaluación del período de prueba tiene un propósito propio dentro del ingreso a carrera y se sustenta en el desempeño y las competencias.",
+      "legalBasis": "Decreto Ley 1278 de 2002, art. 31.",
+      "sourceStatus": "authored"
+    },
+    {
+      "id": 988,
+      "originalId": 8,
+      "sourceExam": 8,
+      "competency": "Carrera docente y ejercicio profesional",
+      "text": "Al preparar la evaluación anual de desempeño, ¿qué actuación ofrece el soporte más adecuado?",
+      "options": [
+        "Usar los criterios del régimen y evidencias del período, con seguimiento y retroalimentación.",
+        "Cerrar la evaluación con la percepción más reciente del equipo directivo.",
+        "Aplicar el instrumento de ascenso salarial como sustituto de la evaluación anual."
+      ],
+      "correct": 0,
+      "explanation": "La evaluación anual de desempeño es un proceso del régimen aplicable. Sus evidencias y finalidad son diferentes de las del ascenso o del período de prueba.",
+      "legalBasis": "Decreto Ley 1278 de 2002; Decreto 1075 de 2015 (Decreto 3782 de 2007 compilado).",
+      "sourceStatus": "authored"
+    },
+    {
+      "id": 989,
+      "originalId": 9,
+      "sourceExam": 8,
+      "competency": "Carrera docente y ejercicio profesional",
+      "text": "Una docente del régimen 1278 solicita ascenso o reubicación salarial con base en su última evaluación anual. ¿Cómo debe orientarla la rectoría?",
+      "options": [
+        "Indicar que el consejo directivo puede ordenar el cambio salarial con esa calificación.",
+        "Remitirla al procedimiento de período de prueba para resolver el cambio de grado.",
+        "Identificar el proceso de evaluación para ascenso o reubicación y consultar sus requisitos y reglas vigentes."
+      ],
+      "correct": 2,
+      "explanation": "El procedimiento de ascenso o reubicación tiene requisitos propios. La sola evaluación anual no autoriza un cambio salarial.",
+      "legalBasis": "Decreto 953 de 2025; Decreto 1075 de 2015.",
+      "sourceStatus": "authored"
+    },
+    {
+      "id": 990,
+      "originalId": 10,
+      "sourceExam": 8,
+      "competency": "Carrera docente y ejercicio profesional",
+      "text": "Un profesional no licenciado consulta cómo acreditar la formación pedagógica que le sea exigible. ¿Qué orientación es pertinente?",
+      "options": [
+        "Verificar los requisitos y las condiciones de los programas de pedagogía previstos en la reglamentación sectorial.",
+        "Presentar cualquier constancia de inducción institucional como equivalente automático.",
+        "Solicitar a rectoría que certifique la práctica laboral como programa pedagógico."
+      ],
+      "correct": 0,
+      "explanation": "Los programas de pedagogía para profesionales no licenciados tienen condiciones reglamentarias. La inducción interna no los sustituye por sí sola.",
+      "legalBasis": "Decreto 1075 de 2015 (Decreto 2035 de 2005 compilado).",
+      "sourceStatus": "authored"
+    },
+    {
+      "id": 991,
+      "originalId": 11,
+      "sourceExam": 8,
+      "competency": "Currículo, PEI y gestión académica",
+      "text": "La comunidad propone un plan de estudios que responda a su contexto territorial. ¿Cómo se ejerce la autonomía curricular?",
+      "options": [
+        "Delegando a cada docente la definición aislada de áreas y objetivos.",
+        "Ajustando el currículo y el plan de estudios dentro del PEI, con participación y respeto por las reglas nacionales.",
+        "Aplicando un modelo externo sin revisar su pertinencia para el PEI."
+      ],
+      "correct": 1,
+      "explanation": "La autonomía curricular permite contextualizar la enseñanza dentro del marco legal y del proyecto educativo institucional.",
+      "legalBasis": "Ley 115 de 1994, arts. 73 y 76 a 79; Decreto 1075 de 2015 (Decreto 1860 de 1994 compilado).",
+      "sourceStatus": "authored"
+    },
+    {
+      "id": 992,
+      "originalId": 12,
+      "sourceExam": 8,
+      "competency": "Currículo, PEI y gestión académica",
+      "text": "Para resolver un desacuerdo de promoción, una sede quiere usar un criterio que nunca incorporó en su sistema de evaluación. ¿Qué debe hacer?",
+      "options": [
+        "Aplicar el criterio de un colegio vecino cuando favorezca el promedio institucional.",
+        "Resolver con el SIEE vigente y tramitar cualquier cambio por el procedimiento institucional, con divulgación.",
+        "Encargar la decisión únicamente al docente del área con menor nota."
+      ],
+      "correct": 1,
+      "explanation": "El SIEE define criterios de evaluación, promoción y reclamaciones. Los cambios deben adoptarse y comunicarse por el procedimiento correspondiente.",
+      "legalBasis": "Decreto 1075 de 2015 (Decreto 1290 de 2009 compilado).",
+      "sourceStatus": "authored"
+    },
+    {
+      "id": 993,
+      "originalId": 13,
+      "sourceExam": 8,
+      "competency": "Currículo, PEI y gestión académica",
+      "text": "El equipo de educación inicial propone organizar la jornada alrededor de exámenes escritos de promoción. ¿Qué ajuste corresponde?",
+      "options": [
+        "Trasladar el seguimiento del desarrollo únicamente a las familias.",
+        "Mantener los exámenes y exigir un puntaje mínimo común para ingresar a primaria.",
+        "Organizar experiencias intencionadas de juego, arte, literatura y exploración, con seguimiento al desarrollo integral."
+      ],
+      "correct": 2,
+      "explanation": "La educación inicial se orienta al desarrollo integral y a experiencias adecuadas a la primera infancia. El seguimiento pedagógico no se reduce a exámenes de promoción.",
+      "legalBasis": "Decreto 1411 de 2022; Decreto 1075 de 2015.",
+      "sourceStatus": "authored"
+    },
+    {
+      "id": 994,
+      "originalId": 14,
+      "sourceExam": 8,
+      "competency": "Inclusión y diversidad",
+      "text": "Una institución propone negar la matrícula ordinaria por razón de discapacidad. ¿Qué respuesta procede?",
+      "options": [
+        "Condicionar el ingreso a que la familia contrate un apoyo privado.",
+        "Reservar el cupo para cuando exista un aula separada.",
+        "Garantizar el acceso en un sistema inclusivo y gestionar los apoyos y ajustes requeridos."
+      ],
+      "correct": 2,
+      "explanation": "El derecho a la educación inclusiva exige eliminar barreras de acceso y permanencia y adoptar medidas de apoyo y ajustes.",
+      "legalBasis": "Ley 1346 de 2009, Convención sobre los Derechos de las Personas con Discapacidad, art. 24; Ley Estatutaria 1618 de 2013, art. 11.",
+      "sourceStatus": "authored"
+    },
+    {
+      "id": 995,
+      "originalId": 15,
+      "sourceExam": 8,
+      "competency": "Inclusión y diversidad",
+      "text": "Tras aplicar estrategias de diseño universal, persisten barreras para un estudiante con discapacidad. ¿Qué corresponde?",
+      "options": [
+        "Esperar al próximo ciclo escolar para evaluar si la barrera persiste.",
+        "Identificar apoyos y ajustes razonables con el equipo y la familia, documentarlos en el PIAR y hacer seguimiento.",
+        "Sustituir el currículo común por talleres independientes de manera definitiva."
+      ],
+      "correct": 1,
+      "explanation": "El diseño universal permite planear para todos. El PIAR organiza los ajustes individuales que siguen siendo necesarios y su seguimiento.",
+      "legalBasis": "Decreto 1421 de 2017, incorporado al Decreto 1075 de 2015.",
+      "sourceStatus": "authored"
+    },
+    {
+      "id": 996,
+      "originalId": 16,
+      "sourceExam": 8,
+      "competency": "Inclusión y diversidad",
+      "text": "Una estudiante con trastorno específico del aprendizaje requiere más tiempo y apoyos para comprender consignas. ¿Qué debe hacer la escuela?",
+      "options": [
+        "Mantener iguales los medios de evaluación y compensar solo con puntos adicionales.",
+        "Aplazar toda intervención hasta resolver si procede un cambio de institución.",
+        "Ajustar las estrategias pedagógicas y de evaluación, con seguimiento al aprendizaje."
+      ],
+      "correct": 2,
+      "explanation": "La atención educativa debe responder a las barreras de aprendizaje con medidas pedagógicas pertinentes, sin convertir el diagnóstico en exclusión.",
+      "legalBasis": "Ley 2216 de 2022.",
+      "sourceStatus": "authored"
+    },
+    {
+      "id": 997,
+      "originalId": 17,
+      "sourceExam": 8,
+      "competency": "Inclusión y diversidad",
+      "text": "Un estudiante sordociego indica que los anuncios sonoros y carteleras no le permiten recibir información escolar. ¿Qué decisión es pertinente?",
+      "options": [
+        "Duplicar la cantidad de anuncios sonoros y carteleras existentes.",
+        "Delegar en otros estudiantes la traducción informal de toda comunicación institucional.",
+        "Acordar medios accesibles y coordinar, según sus necesidades, los apoyos de comunicación y guía-interpretación."
+      ],
+      "correct": 2,
+      "explanation": "La equiparación de oportunidades exige acceso efectivo a la comunicación, con apoyos adecuados a la persona sorda o sordociega.",
+      "legalBasis": "Ley 982 de 2005.",
+      "sourceStatus": "authored"
+    },
+    {
+      "id": 998,
+      "originalId": 18,
+      "sourceExam": 8,
+      "competency": "Inclusión y diversidad",
+      "text": "Una estudiante ciega no puede leer las guías porque son imágenes escaneadas. ¿Qué actuación concreta mejora su acceso?",
+      "options": [
+        "Proveer formatos accesibles y comprobar su compatibilidad con tecnologías de apoyo.",
+        "Enviar las guías al acudiente para que asuma la mediación en todas las materias.",
+        "Conservar el PDF escaneado y ampliar solo el tamaño de la imagen."
+      ],
+      "correct": 0,
+      "explanation": "La inclusión de personas ciegas y con baja visión requiere acceso a información, comunicaciones y tecnologías en condiciones utilizables.",
+      "legalBasis": "Ley 1680 de 2013.",
+      "sourceStatus": "authored"
+    },
+    {
+      "id": 999,
+      "originalId": 19,
+      "sourceExam": 8,
+      "competency": "Convivencia y prevención de la violencia",
+      "text": "El comité escolar identifica agresiones repetidas y quiere limitar su plan a sanciones. ¿Qué debe integrar el plan?",
+      "options": [
+        "Promoción, prevención, atención y seguimiento, con protocolos y responsabilidades definidos.",
+        "Prevención al comienzo del año y sanción escrita al finalizarlo.",
+        "Remisión de todos los conflictos a una autoridad externa sin intervención escolar."
+      ],
+      "correct": 0,
+      "explanation": "La Ruta de Atención Integral articula cuatro componentes. El manual y el comité deben orientar la respuesta y el seguimiento.",
+      "legalBasis": "Ley 1620 de 2013; Decreto 1075 de 2015 (Decreto 1965 de 2013 compilado).",
+      "sourceStatus": "authored"
+    },
+    {
+      "id": 1000,
+      "originalId": 20,
+      "sourceExam": 8,
+      "competency": "Convivencia y prevención de la violencia",
+      "text": "Una discusión esporádica produce un conflicto mal manejado, sin daño al cuerpo ni a la salud. No hay indicios de delito. ¿Cuál es el protocolo inicial pertinente?",
+      "options": [
+        "Aplicar el protocolo de tipo I, facilitar el manejo pedagógico del conflicto y dar seguimiento.",
+        "Clasificarla automáticamente como tipo II por involucrar a dos estudiantes.",
+        "Esperar a que se repita para activar cualquier actuación institucional."
+      ],
+      "correct": 0,
+      "explanation": "El tipo I comprende conflictos manejados inadecuadamente y situaciones esporádicas sin daño al cuerpo o la salud. El protocolo incluye atención pedagógica y seguimiento.",
+      "legalBasis": "Decreto 1075 de 2015 (Decreto 1965 de 2013 compilado).",
+      "sourceStatus": "authored"
+    },
+    {
+      "id": 1001,
+      "originalId": 21,
+      "sourceExam": 8,
+      "competency": "Convivencia y prevención de la violencia",
+      "text": "Se propone una sanción pública humillante para corregir una conducta. ¿Cómo debe actuar la rectoría?",
+      "options": [
+        "Hacerla privada, conservando su carácter degradante.",
+        "Descartar la humillación, proteger la dignidad y aplicar el procedimiento pedagógico y disciplinario correspondiente.",
+        "Permitirla si obtiene aval de los representantes de curso."
+      ],
+      "correct": 1,
+      "explanation": "La protección integral y el interés superior exigen medidas respetuosas. Las instituciones no deben imponer sanciones que impliquen maltrato o afecten la dignidad.",
+      "legalBasis": "Ley 1098 de 2006, arts. 42 a 45; Ley 1620 de 2013.",
+      "sourceStatus": "authored"
+    },
+    {
+      "id": 1002,
+      "originalId": 22,
+      "sourceExam": 8,
+      "competency": "Convivencia y prevención de la violencia",
+      "text": "Una estudiante informa hechos que podrían constituir violencia sexual. ¿Cuál es la respuesta institucional pertinente?",
+      "options": [
+        "Protegerla, activar la atención y comunicar el presunto hecho a la autoridad competente, con reserva y sin someterla a interrogatorios repetidos.",
+        "Citar primero a una conciliación entre la estudiante y la persona señalada.",
+        "Condicionar la activación de la ruta a obtener prueba concluyente en una investigación escolar."
+      ],
+      "correct": 0,
+      "explanation": "La escuela debe prevenir, proteger y activar la ruta y el deber de denuncia ante indicios pertinentes. No le corresponde reemplazar la investigación de las autoridades.",
+      "legalBasis": "Ley 1146 de 2007, modificada por Ley 2137 de 2021; Decreto 1075 de 2015 (protocolo tipo III).",
+      "sourceStatus": "authored"
+    },
+    {
+      "id": 1003,
+      "originalId": 23,
+      "sourceExam": 8,
+      "competency": "Convivencia y prevención de la violencia",
+      "text": "Un grupo difunde burlas reiteradas contra un estudiante por mensajería. No hay indicios de delito. ¿Qué actuación procede?",
+      "options": [
+        "Esperar a que se acredite incapacidad médica antes de clasificar la situación.",
+        "Activar el protocolo de tipo II ante el presunto ciberacoso, proteger al estudiante y hacer seguimiento.",
+        "Tratar cada mensaje como un conflicto esporádico de tipo I."
+      ],
+      "correct": 1,
+      "explanation": "La repetición es relevante para el tipo II en situaciones de agresión, acoso o ciberacoso que no revistan características de delito. La falta de incapacidad no convierte el caso en tipo I.",
+      "legalBasis": "Decreto 1075 de 2015 (Decreto 1965 de 2013 compilado).",
+      "sourceStatus": "authored"
+    },
+    {
+      "id": 1004,
+      "originalId": 24,
+      "sourceExam": 8,
+      "competency": "Familia, comunidad y participación escolar",
+      "text": "El rector debe tramitar una propuesta curricular y una decisión institucional sobre el PEI. ¿Cómo canaliza la participación?",
+      "options": [
+        "Entrega toda decisión al consejo de padres y pide a los demás órganos que ratifiquen.",
+        "Articula a la comunidad educativa y tramita cada asunto ante el órgano de gobierno que corresponda a sus funciones.",
+        "Resuelve ambas materias mediante circular y convoca a la comunidad después de adoptarlas."
+      ],
+      "correct": 1,
+      "explanation": "La comunidad participa en la dirección. Rectoría, consejo directivo y consejo académico tienen funciones propias y complementarias.",
+      "legalBasis": "Ley 115 de 1994, arts. 6, 7 y 142 a 145; Decreto 1075 de 2015 (Decreto 1860 de 1994 compilado).",
+      "sourceStatus": "authored"
+    },
+    {
+      "id": 1005,
+      "originalId": 25,
+      "sourceExam": 8,
+      "competency": "Familia, comunidad y participación escolar",
+      "text": "El consejo de padres quiere constituirse automáticamente en asociación de padres. ¿Qué debe aclarar la rectoría?",
+      "options": [
+        "El consejo es una instancia de participación y la asociación es una organización distinta, de afiliación voluntaria.",
+        "Son dos nombres que designan el mismo órgano cuando hay representantes por grado.",
+        "La asociación reemplaza al consejo si reúne suficientes familias."
+      ],
+      "correct": 0,
+      "explanation": "El consejo de padres y la asociación tienen naturaleza y reglas diferentes. La participación en el consejo no implica afiliación a una asociación.",
+      "legalBasis": "Decreto 1075 de 2015 (Decreto 1286 de 2005 compilado).",
+      "sourceStatus": "authored"
+    },
+    {
+      "id": 1006,
+      "originalId": 26,
+      "sourceExam": 8,
+      "competency": "Familia, comunidad y participación escolar",
+      "text": "Las actividades con familias tienen baja asistencia y se diseñan sin consultarlas. ¿Qué cambio desarrolla la Alianza Familias-Escuela?",
+      "options": [
+        "Pasar toda la organización a la asociación de padres y limitar a la escuela al préstamo del espacio.",
+        "Mantener una charla general por año como única actividad y usar la asistencia como indicador exclusivo.",
+        "Construir con las familias una estrategia articulada al PEI, con horarios y canales accesibles y seguimiento de los acuerdos."
+      ],
+      "correct": 2,
+      "explanation": "Las escuelas para padres, madres y cuidadores y la Alianza requieren corresponsabilidad. La participación se fortalece con construcción conjunta y seguimiento.",
+      "legalBasis": "Ley 2025 de 2020; Decreto 459 de 2024, que adiciona el Decreto 1075 de 2015.",
+      "sourceStatus": "authored"
+    },
+    {
+      "id": 1007,
+      "originalId": 27,
+      "sourceExam": 8,
+      "competency": "Proyectos transversales y cátedras",
+      "text": "La escuela quiere responder a la contaminación de una quebrada cercana. ¿Cómo fortalece su PRAE?",
+      "options": [
+        "Asigna el problema solo a Ciencias Naturales y lo excluye del PEI.",
+        "Organiza una limpieza anual y deja los resultados fuera del currículo.",
+        "Integra el problema ambiental al currículo, coordina trabajo escolar y comunitario y evalúa el proyecto."
+      ],
+      "correct": 2,
+      "explanation": "El PRAE integra la dimensión ambiental al contexto escolar y al currículo. Un problema territorial permite participación y trabajo interdisciplinario.",
+      "legalBasis": "Ley 1549 de 2012; Decreto 1075 de 2015 (reglamentación de los PRAE).",
+      "sourceStatus": "authored"
+    },
+    {
+      "id": 1008,
+      "originalId": 28,
+      "sourceExam": 8,
+      "competency": "Proyectos transversales y cátedras",
+      "text": "El equipo duda si la formación en emprendimiento puede dejarse como una feria voluntaria. ¿Qué decisión corresponde?",
+      "options": [
+        "Reservarla para estudiantes que registren una empresa durante el año.",
+        "Prever la formación en emprendimiento en la planeación curricular y usar la feria como una actividad complementaria.",
+        "Sustituirla por una capacitación administrativa para los demás grados."
+      ],
+      "correct": 1,
+      "explanation": "La enseñanza del emprendimiento tiene carácter formativo obligatorio en los términos de la ley. Un evento voluntario puede apoyarla, pero no agota la obligación.",
+      "legalBasis": "Ley 1014 de 2006, art. 13.",
+      "sourceStatus": "authored"
+    },
+    {
+      "id": 1009,
+      "originalId": 29,
+      "sourceExam": 8,
+      "competency": "Proyectos transversales y cátedras",
+      "text": "La institución programa la Cátedra de la Paz. ¿Qué diseño es pertinente?",
+      "options": [
+        "Incorporarla a la planeación curricular y desarrollar aprendizajes sobre convivencia, cultura de paz y desarrollo sostenible.",
+        "Trasladarla al comité escolar como actividad reservada para estudiantes sancionados.",
+        "Concentrarla exclusivamente en ceremonias conmemorativas."
+      ],
+      "correct": 0,
+      "explanation": "La cátedra tiene finalidad pedagógica y curricular. La cultura de paz puede trabajarse mediante situaciones reales de la comunidad escolar.",
+      "legalBasis": "Ley 1732 de 2014; Decreto 1075 de 2015 (Decreto 1038 de 2015 compilado).",
+      "sourceStatus": "authored"
+    },
+    {
+      "id": 1010,
+      "originalId": 30,
+      "sourceExam": 8,
+      "competency": "Proyectos transversales y cátedras",
+      "text": "Una rectora quiere que el proyecto ambiental escolar tenga continuidad después de una jornada de reciclaje. ¿Qué actuación es pertinente?",
+      "options": [
+        "Eliminar el proyecto una vez que el municipio asuma la recolección.",
+        "Convertir la jornada en una colecta independiente y medir el proyecto solo por fondos reunidos.",
+        "Incluir el proyecto en el PEI, partir del diagnóstico ambiental y acordar responsabilidades y seguimiento."
+      ],
+      "correct": 2,
+      "explanation": "La reglamentación de los proyectos ambientales escolares prevé su incorporación al proyecto educativo y su relación con el contexto.",
+      "legalBasis": "Decreto 1075 de 2015 (Decreto 1743 de 1994 compilado).",
+      "sourceStatus": "authored"
+    },
+    {
+      "id": 1011,
+      "originalId": 31,
+      "sourceExam": 8,
+      "competency": "Proyectos transversales y cátedras",
+      "text": "El plan de estudios restringe la Cátedra de Estudios Afrocolombianos a escuelas con mayoría de estudiantes afrodescendientes. ¿Qué ajuste corresponde?",
+      "options": [
+        "Esperar una solicitud formal de las autoridades comunitarias para comenzar.",
+        "Dejar la implementación al criterio de cada familia.",
+        "Integrarla al currículo institucional, con contenidos pertinentes y participación que reconozca los aportes afrocolombianos."
+      ],
+      "correct": 2,
+      "explanation": "La cátedra hace parte de la educación formal en los términos de su reglamentación. No depende de una proporción mínima de estudiantes afrodescendientes.",
+      "legalBasis": "Decreto 1075 de 2015 (Decreto 1122 de 1998 compilado).",
+      "sourceStatus": "authored"
+    },
+    {
+      "id": 1012,
+      "originalId": 32,
+      "sourceExam": 8,
+      "competency": "Proyectos transversales y cátedras",
+      "text": "Se identifican cruces inseguros en el entorno escolar. ¿Qué iniciativa desarrolla mejor la educación vial?",
+      "options": [
+        "Enseñar y practicar decisiones de movilidad segura con situaciones del entorno, según la edad de los estudiantes.",
+        "Entregar una lista de señales y evaluar solo su memorización.",
+        "Trasladar el tema por completo a los conductores del transporte escolar."
+      ],
+      "correct": 0,
+      "explanation": "La formación vial busca hábitos y conductas seguras. El contexto permite vincular las reglas con decisiones cotidianas.",
+      "legalBasis": "Ley 1503 de 2011.",
+      "sourceStatus": "authored"
+    },
+    {
+      "id": 1013,
+      "originalId": 33,
+      "sourceExam": 8,
+      "competency": "Proyectos transversales y cátedras",
+      "text": "Al ajustar el área de Ciencias Sociales en básica y media, ¿cómo debe contemplarse la Historia de Colombia?",
+      "options": [
+        "Como una actividad extracurricular para estudiantes que la elijan.",
+        "Como enseñanza obligatoria integrada a Ciencias Sociales, con desarrollo explícito en la planeación.",
+        "Como una asignatura que reemplaza los demás componentes de Ciencias Sociales."
+      ],
+      "correct": 1,
+      "explanation": "La ley prevé la enseñanza de la Historia de Colombia integrada a los lineamientos de Ciencias Sociales. La integración requiere hacer visible su desarrollo.",
+      "legalBasis": "Ley 1874 de 2017.",
+      "sourceStatus": "authored"
+    },
+    {
+      "id": 1014,
+      "originalId": 34,
+      "sourceExam": 8,
+      "competency": "Educación socioemocional y salud mental",
+      "text": "La escuela planea abordar la educación socioemocional solo con una charla al final de la media. ¿Qué alternativa responde mejor al enfoque de la ley?",
+      "options": [
+        "Limitar el trabajo a quienes pidan voluntariamente una cita de orientación.",
+        "Integrarla progresivamente en preescolar, básica y media, con prácticas pedagógicas y seguimiento.",
+        "Delegar toda intervención en instituciones externas de salud."
+      ],
+      "correct": 1,
+      "explanation": "La educación socioemocional se promueve de manera transversal. Requiere continuidad de acuerdo con las etapas escolares.",
+      "legalBasis": "Ley 2383 de 2024.",
+      "sourceStatus": "authored"
+    },
+    {
+      "id": 1015,
+      "originalId": 35,
+      "sourceExam": 8,
+      "competency": "Educación socioemocional y salud mental",
+      "text": "En la revisión institucional se propone dejar las competencias socioemocionales fuera del PEI. ¿Qué decisión se ajusta al enfoque normativo?",
+      "options": [
+        "Incorporarlas al PEI, al currículo y a actividades escolares pertinentes, con responsabilidades que permitan su seguimiento.",
+        "Reservarlas para atención individual después de un conflicto grave.",
+        "Mencionarlas solo en el informe anual sin incluirlas en la planeación pedagógica."
+      ],
+      "correct": 0,
+      "explanation": "Su integración institucional permite desarrollar las competencias dentro de la formación escolar, de manera articulada y sistemática.",
+      "legalBasis": "Ley 2491 de 2025.",
+      "sourceStatus": "authored"
+    },
+    {
+      "id": 1016,
+      "originalId": 36,
+      "sourceExam": 8,
+      "competency": "Educación socioemocional y salud mental",
+      "text": "El equipo prepara la implementación de la Cátedra de Educación Emocional. ¿Qué actuación da coherencia a la medida?",
+      "options": [
+        "Limitarla a una actividad final para quienes cursan el último grado.",
+        "Aislarla del PEI para dejar su diseño únicamente a un proveedor externo.",
+        "Articularla con el PEI y adecuar su desarrollo a preescolar, básica y media según los lineamientos aplicables."
+      ],
+      "correct": 2,
+      "explanation": "La cátedra se plantea para los niveles señalados y debe guardar coherencia con la planificación institucional y sus desarrollos normativos.",
+      "legalBasis": "Ley 2503 de 2025.",
+      "sourceStatus": "authored"
+    },
+    {
+      "id": 1017,
+      "originalId": 37,
+      "sourceExam": 8,
+      "competency": "Educación socioemocional y salud mental",
+      "text": "El colegio identifica señales persistentes de malestar emocional. ¿Qué actuación corresponde a su ámbito de responsabilidad?",
+      "options": [
+        "Responder únicamente mediante el procedimiento disciplinario.",
+        "Impulsar promoción y prevención, facilitar la orientación y articular la atención con los servicios competentes según el caso.",
+        "Asignar a docentes la tarea de diagnosticar y prescribir tratamiento."
+      ],
+      "correct": 1,
+      "explanation": "El ámbito escolar contribuye a promover y cuidar la salud mental. La atención clínica corresponde a los servicios competentes.",
+      "legalBasis": "Ley 1616 de 2013, modificada por la Ley 2460 de 2025.",
+      "sourceStatus": "authored"
+    },
+    {
+      "id": 1018,
+      "originalId": 38,
+      "sourceExam": 8,
+      "competency": "Jornada y organización institucional",
+      "text": "Una rectoría debe revisar horarios tras la actualización reglamentaria. ¿Qué criterio debe aplicar?",
+      "options": [
+        "Equiparar la jornada escolar de estudiantes con la asignación académica individual de cada docente.",
+        "Distinguir jornada escolar, jornada laboral y asignación académica, y contemplar el descanso pedagógico según la reglamentación.",
+        "Tratar el descanso pedagógico como una compensación informal por horas extras."
+      ],
+      "correct": 1,
+      "explanation": "Los conceptos tienen destinatarios y efectos distintos. El horario institucional debe aplicar la regulación de cada uno y considerar el descanso pedagógico.",
+      "legalBasis": "Decreto 277 de 2025; Decreto 1075 de 2015.",
+      "sourceStatus": "authored"
+    },
+    {
+      "id": 1019,
+      "originalId": 39,
+      "sourceExam": 8,
+      "competency": "Jornada y organización institucional",
+      "text": "Una sede quiere implementar Jornada Única el próximo período. ¿Qué debe revisar antes de fijar el horario?",
+      "options": [
+        "Adoptar el horario de una sede vecina como única condición de implementación.",
+        "Articular con la entidad territorial las condiciones de prestación, la organización pedagógica y los empleos docentes requeridos.",
+        "Cambiar el horario de estudiantes y resolver la planta después de iniciar la ampliación."
+      ],
+      "correct": 1,
+      "explanation": "La implementación de Jornada Única exige coordinación territorial, condiciones de funcionamiento y organización de la prestación del servicio.",
+      "legalBasis": "Decreto 2105 de 2017; Decreto 1075 de 2015.",
+      "sourceStatus": "authored"
+    },
+    {
+      "id": 1020,
+      "originalId": 40,
+      "sourceExam": 8,
+      "competency": "Jornada y organización institucional",
+      "text": "El Fondo de Servicios Educativos financiará un mantenimiento previsto en el presupuesto. ¿Qué trámite corresponde?",
+      "options": [
+        "Aplicar el presupuesto y los procedimientos del Fondo, con las competencias del rector y el consejo directivo y los soportes respectivos.",
+        "Autorizarlo solo por acuerdo verbal del equipo rectoral.",
+        "Trasladar los fondos a la asociación de padres para que contrate por su cuenta."
+      ],
+      "correct": 0,
+      "explanation": "El Fondo administra recursos institucionales conforme a reglas presupuestales. Deben respetarse las competencias y conservarse los soportes del gasto.",
+      "legalBasis": "Decreto 1075 de 2015 (Decreto 4791 de 2008 compilado); Ley 715 de 2001.",
+      "sourceStatus": "authored"
+    },
+    {
+      "id": 1021,
+      "originalId": 41,
+      "sourceExam": 8,
+      "competency": "Jornada y organización institucional",
+      "text": "En una institución estatal se propone condicionar la matrícula a un aporte por servicios complementarios. ¿Qué procede?",
+      "options": [
+        "Aplicar la gratuidad en el ámbito establecido y eliminar ese cobro como condición de matrícula.",
+        "Cambiar el nombre del cobro a aporte voluntario y exigir su comprobante de todas formas.",
+        "Aprobar el cobro obligatorio por votación del consejo directivo."
+      ],
+      "correct": 0,
+      "explanation": "La gratuidad escolar comprende la exención de derechos académicos y servicios complementarios en el ámbito que establece la norma. Un aporte obligatorio no puede eludirla.",
+      "legalBasis": "Decreto 1075 de 2015 (Decreto 4807 de 2011 compilado).",
+      "sourceStatus": "authored"
     }
   ]
 }
